@@ -1,5 +1,4 @@
-[![DOI](https://zenodo.org/badge/1415618232.svg)](https://doi.org/10.5281/zenodo.23318901)[![arXiv
-Badge](https://img.shields.io/badge/arXiv-B31B1B?logo=arxiv&logoColor=FFF)](https://arxiv.org/abs/2610.27105)
+[![DOI](https://zenodo.org/badge/1415618232.svg)](https://doi.org/10.5281/zenodo.23318901)  [![arXiv](https://img.shields.io/badge/arXiv-2610.27105-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.27105)
 
 
 # Reproduction archive
