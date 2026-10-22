@@ -83,6 +83,7 @@ print('\n--- ROI acceptance ---')
 Ecl = brentq(lambda E: Qy(E)*E - NE_CEIL, 5, 60)
 chk('ceiling, Qy(E)E = 409 [keVee]', Ecl, 19.99, tol=0.01)
 Nq_min = 3.0/g1 + 645./g2
+chk('floor in quanta, S1c>3 and S2>645 jointly', Nq_min, 45.9, tol=0.01)
 chk('floor, three cuts jointly [keVee]', Nq_min*W, 0.62, tol=0.02)
 ACC = Ecl - Nq_min*W
 chk('acceptance width [keVee]', ACC, 19.37, tol=0.01)
@@ -179,6 +180,7 @@ NLEAK = WININT*tot
 chk('N_leak^ER [counts]', NLEAK, _R.NLEAK, tol=0.003)
 chk('N_leak as fraction of the quoted total', NLEAK/TOTBKG,
     _R.NLEAK/_R.TOTBKG, tol=0.003)
+print('    i.e. %.2f%% of the quoted total' % (100*NLEAK/TOTBKG))
 
 print('\n--- printed vs implemented Eq. 4 (see printed_omega.py) ---')
 chk('omega, implementation, at Nq = 5161', omega(5161.), 0.0462, tol=0.01)

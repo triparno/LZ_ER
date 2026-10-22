@@ -56,7 +56,7 @@ else:
 Eg=np.linspace(44,111,900)
 
 fig,(ax,bx)=plt.subplots(1,2,figsize=(8.0,4.0),sharey=False,gridspec_kw={'width_ratios':[1,1]})
-ax.axvspan(64,80,color='goldenrod',alpha=.13,zorder=0)
+ax.axvspan(64,80,color='mediumaquamarine',alpha=.13,zorder=0)
 #ax.text(72,2.4e-7,'parents reaching $S1c\\in[500,600]$',fontsize=8,ha='center',color='darkgoldenrod')
 ax.fill_between(Eg,[P(e,Ku) for e in Eg],[P(e,Kd) for e in Eg],color='navy',lw=1.9,zorder=4,alpha=0.5,label='model, $K=%.3f\\pm%.3f$' % (K, _R.DK))
 if HAVE:
@@ -78,7 +78,7 @@ bx.plot(Eg,[(np.log(P(e,dsig=1+h))-np.log(P(e)))/h for e in Eg],color='seagreen'
         label=r'$\partial\ln P/\partial\ln\sigma_{N_e}$')
 bx.plot(Eg,[-(np.log(P(e,dal=h))-np.log(P(e)))/h for e in Eg],color='darkorange',lw=2.0,ls='--',
         label=r'$-\,\partial\ln P/\partial\alpha$')
-bx.axvspan(64,80,color='goldenrod',alpha=.13)
+bx.axvspan(64,80,color='mediumaquamarine',alpha=.13)
 bx.set_xlabel('parent energy  $E$  [keV$_{ee}$]',fontsize=11)
 bx.set_ylabel('logarithmic sensitivity',fontsize=11)
 bx.legend(fontsize=11,loc='upper left',framealpha=.95)

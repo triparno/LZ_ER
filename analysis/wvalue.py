@@ -49,6 +49,24 @@ print('  N_q = %.0f   N_i = %.1f   omega = %.5f' % (p.E_EV/p.W, Ni, p.omega(p.E_
 print('  mu = %.2f e-   sigma_Ne = %.2f e-   gamma_ER = %.4f' % (MU, SD, A0))
 print('\nThese are all functions of N_q and are unchanged by the flag.')
 
+# ---- the two W values, from the implementation's own expression --------------
+# W_raw = 18.7263 - 1.01e-23 n_e eV, with n_e the electron number density at
+# the LZ liquid density; the flag multiplies it by a constant when true.
+RHO, A_XE, Z_XE, N_A = 2.8687, 131.293, 54, 6.02214076e23   # g/cm3, g/mol, --
+SCALE = 1.17163                      # the factor applied when OldW13eV is true
+n_e   = (RHO/A_XE)*N_A*Z_XE
+W_raw = 18.7263 - 1.01e-23*n_e
+print('\nThe W-value the flag selects, from the implementation\'s expression:')
+print('  n_e = (rho/A) N_A Z            = %.4g cm^-3   at rho = %.4f g/cm3'
+      % (n_e, RHO))
+print('  W_raw = 18.7263 - 1.01e-23 n_e = %.3f eV      (OldW13eV = false)'
+      % W_raw)
+print('  W_raw x %.5f                 = %.3f eV      (OldW13eV = true)'
+      % (SCALE, W_raw*SCALE))
+print('  response.py carries W          = %.3f eV      (it stores keV)'
+      % (p.W*1e3))
+assert abs(W_raw*SCALE - p.W*1e3) < 5e-4, (W_raw*SCALE, p.W*1e3)
+
 P1, P2 = P_at(MU, SD, GAM_TRUE), P_at(MU, SD, GAM_FALSE)
 h = 1e-4
 deriv = (log(P_at(MU, SD, A0+h)) - log(P_at(MU, SD, A0)))/h

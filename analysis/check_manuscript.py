@@ -191,6 +191,11 @@ try:
         for k, (c, p) in zip(ks, grows):
             n = G.counts(k, G.NE_EV, G.NE_ED)
             chk('kappa %.1f  expected counts in the gap' % k, n, c)
+    # the band-wide count the same paragraph quotes, which sets the scale
+    m = find(r'calculation gives\s+\\\((.+?)\\\)\s+electron recoils',
+             'band-wide electron recoils in the S1c slice')
+    if m: chk('electron recoils across the band in this S1c slice',
+              G.counts(2.0, 0., 4000.), m.group(1))
 except Exception as e:
     FAIL.append('empty-interval table not evaluated')
     print('  ** gap.py not evaluated: %s' % e)
@@ -212,8 +217,8 @@ print('\n=== Sec. 4, the Table I accounting ===')
 for pat, got, lbl in (
     (r'below carry\s+\\\(([\d.]+)\\\)\s+of the', 1646.9, 'carried by the six components'),
     (r'of the\s+\\\(([\d.]+)\\\)\s+expected', 1706.8, 'Table I expected total'),
-    (r'The\s+\\\(([\d.]+)\\\)\s+counts this reconstruction omits', 59.9, 'omitted'),
-    (r'Of them,\s+\\\(([\d.]+)\\\)\s+are the\s+nuclear-recoil', 0.172, 'NR remainder'),
+    (r'The\s+\\\(([\d.]+)\\\)\s+counts\s+this\s+reconstruction\s+omits', 59.9, 'omitted'),
+    (r'Of them,\s+\\\(([\d.]+)\\\)\s+are the three entries', 0.172, 'the three non-beta entries'),
     (r'The\s+other\s+\\\(([\d.]+)\\\)\s+are electron-recoil', 59.7, 'ER components enumerated'),
     (r'from \\\(123.2\\\) to \\\(([\d.]+)\\\) per', 121.2, 'all-tritium bound')):
     m = find(pat, lbl)

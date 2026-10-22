@@ -71,6 +71,7 @@ dof = len(n) - 1
 print('Normalisation of the analytic representation against the scan\n')
 print('  points %d, trials %.3e, leakage counts %d' % (len(n), N.sum(), n.sum()))
 print('  K      = %.4f +/- %.4f   (Poisson MLE, closed form)' % (K, dK))
+print('           i.e. determined to %.1f%%' % (100*dK/K))
 print('  deviance/dof = %.3f  (%.2f / %d),  p = %.3f'
       % (dev/dof, dev, dof, chi2.sf(dev, dof)))
 print('  Gaussian chi2/dof = %.3f  (for comparison only)\n' % (chi2g/dof))

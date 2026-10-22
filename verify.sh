@@ -20,11 +20,11 @@ PASS=0; FAILED=""
 NEED="response.py check_manuscript.py family_table.py figfam.py gap.py
       johnson.py smearing.py leakage.py fit_K.py printed_omega.py wvalue.py
       read_smeared_scan.py discriminate.py double_vacancy.py families.py
-      window_ratio.py fig_ratio.py fig_leakage_scan.py"
+      window_ratio.py fig_ratio.py fig_leakage_scan.py skew_check.py"
 IMPORTERS="check_manuscript.py family_table.py figfam.py gap.py johnson.py
            smearing.py discriminate.py leakage.py printed_omega.py fit_K.py
            fig_ratio.py fig_leakage_scan.py double_vacancy.py families.py
-           window_ratio.py"
+           window_ratio.py skew_check.py"
 MISS=""; STALE=""; PRIVATE=""
 for f in $NEED; do [ -f "$f" ] || MISS="$MISS $f"; done
 for f in $IMPORTERS; do
@@ -111,6 +111,7 @@ run "smearing model"      smearing.py
 run "discrimination floor" discriminate.py --selftest
 run "calibration size"    discriminate.py
 run "double-vacancy modes" double_vacancy.py
+run "ER skewness model on"  skew_check.py
 [ -f ../scan/scan24_smeared.txt ] \
   && run "measured smearing" read_smeared_scan.py \
   || echo "  measured smearing          skipped (no scan/scan24_smeared.txt)"

@@ -1,4 +1,6 @@
-[![DOI](https://zenodo.org/badge/1415618232.svg)](https://doi.org/10.5281/zenodo.23318901)
+[![DOI](https://zenodo.org/badge/1415618232.svg)](https://doi.org/10.5281/zenodo.23318901)[![arXiv
+Badge](https://img.shields.io/badge/arXiv-B31B1B?logo=arxiv&logoColor=FFF)](https://arxiv.org/abs/2610.27105)
+
 
 # Reproduction archive
 
@@ -54,14 +56,14 @@ needed to re-extract the CSVs from the source figures.
     ./verify.sh --figures    # and regenerate the figures
 
 Runs every consistency check and prints a summary; exits non-zero if anything
-disagrees. Nothing here needs NEST -- the scan output is committed. Twenty
-checks (seventeen plus three figures), of which five can fail rather than
+disagrees. Nothing here needs NEST -- the scan output is committed. Twenty-one
+checks (eighteen plus three figures), of which five can fail rather than
 merely compute:
 
   check_manuscript.py reads paper/main.tex, and supplementary.tex either
   beside it or in notes/, pulls every table and the headline scalars out of
   them, recomputes each from the code, and tests whether the printed number is
-  the correctly rounded form of the computed one. 130 values: the family table
+  the correctly rounded form of the computed one. 131 values: the family table
   including the event-density column, the matched alpha values, the response at
   the event, the threshold ladder, the empty-interval table, the measured
   smearing factor, the calibration-size table of Sec. 5 with the entry the
@@ -98,6 +100,12 @@ refuses any private numeric definition of K, the ceiling, NLEAK, DNDE, TOTBKG
 or WININT -- including inside a script that does import response.py, since an
 import does not prevent a stale constant sitting beside it.
 
+Four numbers in the paper are outside this set, being values NEST returns at
+the simulated energy rather than at the event-conditioned one: recombProb
+= 0.716, Variance = 4.35e4, sigma_Ne = 208.5 and E = 70.95 keVee, in Sec. 2.
+They come from the drivers of nest-drivers/ and so need NEST built; every
+other quoted value is reproduced by the Python above from the committed scan.
+
 ## Reproducing the paper
 
     # 0. build the drivers against your NEST checkout
@@ -132,6 +140,8 @@ import does not prevent a stale constant sitting beside it.
     python discriminate.py --selftest   # the numerical floor of the next one
     python discriminate.py      # calibration events needed, Sec. 5
     python discriminate.py --grid       # ... and its grid convergence
+    python skew_check.py        # the skewness model is active, and gamma_ER
+                                # is a shape parameter, from the scan moments
 
     # 3. the figures (a minute or two each)
     python figfam.py            # -> lz_tail_family.pdf
@@ -177,6 +187,9 @@ member). Only the scan in step 1 requires hours.
                      resolution 1.07; bulk-only fraction 0.38 / 0.78 / 0.91
     double vacancy   K/L/M modes at 2.61, 1.54, 1.24 sigma above the ceiling,
                      P 8.3e-4 / 2.8e-2 / 7.7e-2, Gaussian-equivalent 3.1/1.9/1.4
+    skewness model   active in this configuration: measured skewness 0.673 at
+                     45 keV to 0.111 at 110 keV, tracking gamma_1(alpha(E)) to
+                     about 1% over the scan and 0.5% at the event energy
     numerical floor  kappa = 2 against the response it should equal gives
                      D = 2.1e-10, i.e. N = 2.1e10, 2e4 times the ceiling
 
@@ -347,6 +360,20 @@ the 1e6 ceiling the main run asserts nothing crosses. It also checks that each
 constructed truth carries its three target moments to 1e-4. --grid reruns at
 4, 2 and 1 e- steps; the answers agree to four figures, so the default 2 e-
 step is not doing any of the work. Both are in verify.sh.
+
+skew_check.py establishes the two things about gamma_ER that the printed
+specification does not carry: that the electron-recoil skewness model
+supplying it is switched on in this configuration, and that the number it
+returns is the skew-normal shape parameter rather than a standardised
+skewness. Both come from the moments NEST returned in the scan. The measured
+standardised skewness runs from 0.673 at 45 keV to 0.111 at 110 keV, nowhere
+near the zero an unskewed sampling would give, and it tracks
+gamma_1(alpha(E)) to about one per cent across the 24 points and 0.5% at the
+event-conditioned energy. The convention follows independently from a bound:
+a skew-normal's standardised skewness cannot exceed 0.9953 whatever its shape
+parameter, so a returned 1.8923 could not be one. Later NEST versions do not
+switch the model on by default, so this is a property of the configuration
+rather than of NEST, which is why it is established rather than assumed.
 
 double_vacancy.py reproduces the K/L/M mode table of Sec. S4: how far the
 charge-suppressed 125-I modes reach into the WS RoI. Its point is the gap

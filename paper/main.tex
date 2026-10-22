@@ -46,20 +46,18 @@ High-Energy Event Background}
 \noindent
 We reconstruct the continuum electron-recoil contribution to the LZ
 background expectation from the collaboration's released simulation
-configuration, and show that the published characterisation of the
-response fixes its centre while leaving unstated the tail shape on which
-that expectation depends, and that no uncertainty on that shape
-accompanies it. Distributions reproducing the executable model's mean,
+configuration. The released model specifies a definite response tail, but
+the published calibration information supplies no bound on how far the
+physical tail may depart from it at the probabilities the expectation
+depends on. Distributions reproducing the executable model's mean,
 variance, and standardised skewness exactly, and its event-conditioned
 10, 50, and 90\% \(N_e\) quantiles to about one per cent, differ in the
 relevant tail probability by more than five orders of magnitude. The
-ladder is short: a tail agreeing with the central characterisation to
+ladder is short: a tail agreeing with that central characterisation to
 0.14\% in the quantiles lifts the electron-recoil contribution out of
 the negligible range, and one agreeing to 0.47\% makes it comparable to
-the entire background quoted for the comparison region. The released
-model does predict a definite tail; what the published characterisation
-does not supply is any bound on how far the true one may depart from it.
-We go on to identify the measurements that would settle it.
+the entire background quoted for the comparison region. We go on to
+identify the measurements that would settle it.
 \end{abstract}
 
 \section{Introduction}%
@@ -68,40 +66,61 @@ We go on to identify the measurements that would settle it.
 The LUX-ZEPLIN (LZ) Collaboration~\cite{LZ:2019sgr} has reported one event in a
 2.84~tonne-year exposure consistent with a \(248\pm23\,\mathrm{stat}
 \pm23\,\mathrm{sys}\)~keV nuclear recoil, at \(\mathrm{S1c}=540.1\)~phd
-and \(\mathrm{S2c}=9268\)~phd~\cite{LZ:2026axp} (the LZ paper is from
-now on referred to as `the Letter'). In the \(500<\mathrm{S1c}<600\)~phd
-comparison region where the event lies, the total expected background is
-quoted as \(0.0106\pm0.0008\) counts. A number of papers have since
-examined possible sources of the
-excess~\cite{Freese:2026mfi,Anwar:2026ffj,Pradhan:2026inq,%
-	Su:2026rwz,Freese:2026sga,Wu:2026nhi,Fan:2026kxx,Yin:2026jnn,%
-	DiMauro:2026ldr,Pospelov:2026ewn,Visinelli:2026kgt,Nomura:2026qyq,%
-	Yamashita:2026ump,Chattopadhyay:2026ryw,Smirnov:2026aqk,Unwin:2026rdp,%
-	Du:2026guj,McCabe:2026crm,Jeesun:2026vzo,Rodd:2026tyn,Dent:2026bji,Gu:2026vto,%
-	deLima:2026shq,Lee:2026wof,Baer:2026fpy,Wang:2026ytg,Yang:2026wpb,%
-	DiMauro:2026dqp,Liang:2026coz,Kotlarski:2026pep,Das:2026uyy,Okada:2026eol,%
-	Alhazmi:2026efz,Ahmed:2026qjg,Du:2026lpa,Bandyopadhyay:2026gjw,Borah:2026zwf,%
-	Bisal:2026khf,Kannike:2026qyl,Bose:2026ndd,Khan:2026nwp,Yuan:2026djt,%
-	Cheung:2026byg,Egorov:2026dpr,Bamwidhi:2026vdu,Elahi:2026vlm,Zhu:2026dag,%
-	Aghaie:2026vsu,Lee:2026jxl,Asadi:2026iot,Lee:2026xxh,Langhoff:2026ujr,%
-	Chatterjee:2026scv,Fan:2026hzw,Chattaraj:2026fxn,He:2026hqz,Qi:2026vyp,%
-	Kumar:2026lgi,Heikinheimo:2026kwp,Nguyen:2026lui,Lee:2026zbr,Okada:2026upm,%
-	Mahapatra:2026glu,Borah:2026ris,Barman:2026omh,Le-Yaouanc:2026djt,Ghosh:2026txe,%
-	Das:2026buc,Lian:2026hpm,Ahmed:2026kan,Baer:2026yrt,Palmisano:2026kuj,%
-	Uttayarat:2026isp,He:2026idw,DiMauro:2026ymt,Arcadi:2026kev,An:2026pkc,%
-	Ge:2026xax,Xing:2026civ,Nagata:2026pbj,Lueiza-Colipi:2026gij,Okada:2026fef,%
-	OHare:2026nqi,Bose:2026szs,Paul:2026okh,Ahmed:2026com,De:2026win,Sheng:2026tqt,%
-	Khan:2026zuj,Khan:2026osp,Sannino:2026hkc,Chauhan:2026udz,Jung:2026otm,%
-	Dong:2026mck,Gemmell:2026yaw,Delepine:2026ith,Boukidi:2026mwt,Maier:2026qpr,%
-	Khan:2026pgu,Girmohanta:2026qzo,Capolupo:2026uyi,Tang:2026lgu,Langhoff:2026qgo,%
-	Murayama:2026apt,Unwin:2026qep,Kalita:2026hvb,Brdar:2026ukx,%
-	CentellesChulia:2026ats,Dutra:2026fng,Pallis:2026jdc,Jodlowski:2026wjx,%
-	Oliveira:2026jtn,Das:2026jsq,Kumar:2026kfe,Bozorgnia:2026emp,Chanda:2026wdl,%
-	Jho:2026zzj,Jho:2026cso,Luengas:2026tlf,Shaikh:2026ldo,Meissner:2026ooy,%
-Roy:2026wzb,Jones-Perez:2026lmw,Choudhury:2026qjz,Hor:2026voa}. An
-expectation of that size is a statement about the far tail of a response
-distribution, and this paper asks what the published information
-determines about it.
+and \(\mathrm{S2c}=9268\)~phd~\cite{LZ:2026axp}\footnote{The Letter gives
+\(\mathrm{S2c}=9268\)~phd in its text and again in the supplementary
+discussion of the multiple-scintillation hypothesis, and we use that value
+throughout. The caption of its Fig.~4 instead places the event at
+\(10^{3.98}\)~phd, which is \(9550\)~phd; \(\log_{10}9268=3.967\). The two
+differ by three per cent, which moves \(N_e\) by eight electrons and the
+event's own displacement with it, though not the \(\mathrm{S2c}\) ceiling on
+which the leakage probability is defined.} (the LZ paper is from
+now on referred to as `the Letter')\footnote{ A number of papers have
+	since examined possible sources of the
+	excess~\cite{Freese:2026mfi,Anwar:2026ffj,Pradhan:2026inq,%
+		Su:2026rwz,Freese:2026sga,Wu:2026nhi,Yin:2026jnn,%
+		DiMauro:2026ldr,Visinelli:2026kgt,%
+		Yamashita:2026ump,Chattopadhyay:2026ryw,Smirnov:2026aqk,Unwin:2026rdp,%
+		Du:2026guj,McCabe:2026crm,Jeesun:2026vzo,Rodd:2026tyn,Dent:2026bji,Gu:2026vto,%
+		deLima:2026shq,Lee:2026wof,Baer:2026fpy,Wang:2026ytg,Yang:2026wpb,%
+		DiMauro:2026dqp,Liang:2026coz,Kotlarski:2026pep,Das:2026uyy,Okada:2026eol,%
+		Alhazmi:2026efz,Ahmed:2026qjg,Du:2026lpa,Bandyopadhyay:2026gjw,Borah:2026zwf,%
+		Bisal:2026khf,Kannike:2026qyl,Bose:2026ndd,Khan:2026nwp,Yuan:2026djt,%
+		Cheung:2026byg,Bamwidhi:2026vdu,Elahi:2026vlm,Zhu:2026dag,%
+		Aghaie:2026vsu,Lee:2026jxl,Asadi:2026iot,Lee:2026xxh,Langhoff:2026ujr,%
+		Fan:2026hzw,Chattaraj:2026fxn,He:2026hqz,%
+		Kumar:2026lgi,Heikinheimo:2026kwp,Nguyen:2026lui,Lee:2026zbr,Okada:2026upm,%
+		Mahapatra:2026glu,Borah:2026ris,Barman:2026omh,Le-Yaouanc:2026djt,Ghosh:2026txe,%
+		Das:2026buc,Lian:2026hpm,Baer:2026yrt,Palmisano:2026kuj,%
+		Uttayarat:2026isp,He:2026idw,DiMauro:2026ymt,Arcadi:2026kev,An:2026pkc,%
+		Ge:2026xax,Xing:2026civ,Nagata:2026pbj,Okada:2026fef,%
+		OHare:2026nqi,Bose:2026szs,Paul:2026okh,Ahmed:2026com,De:2026win,Sheng:2026tqt,%
+		Khan:2026zuj,Khan:2026osp,Sannino:2026hkc,Chauhan:2026udz,Jung:2026otm,%
+		Dong:2026mck,Gemmell:2026yaw,Delepine:2026ith,Maier:2026qpr,%
+		Khan:2026pgu,Girmohanta:2026qzo,Capolupo:2026uyi,Langhoff:2026qgo,%
+		Murayama:2026apt,Kalita:2026hvb,Brdar:2026ukx,%
+		CentellesChulia:2026ats,Dutra:2026fng,Pallis:2026jdc,%
+		Oliveira:2026jtn,Das:2026jsq,Bozorgnia:2026emp,Chanda:2026wdl,%
+		Jho:2026zzj,Jho:2026cso,Meissner:2026ooy,%
+Roy:2026wzb,Choudhury:2026qjz,Hor:2026voa}.}. In the
+\(500<\mathrm{S1c}<600\)~phd comparison region where the event lies, the
+total expected background is quoted as
+\(0.0106\pm0.0008\,(\mathrm{sys})\) counts. An expectation of that size
+is a statement about the far tail of a response distribution, and this
+paper asks what the published information determines about it.
+
+That expectation is what carries the discrimination, because the event's
+own observables do not settle it. The Supplement reports that ``the S1
+pulse timing has limited discrimination power on an event-by-event basis
+for events with \(\mathrm{S1c}\sim550\)~phd and the event of interest is
+generally compatible with both ER and NR populations'', that AmBe nuclear
+recoils near \(150\)~keV ``are not inconsistent with an ER template built
+from \(^{131m}\)Xe calibration data near the position of the event of
+interest'', and that its S1 hit pattern agrees ``at the \(2\sigma\) level
+in \(z\) and \(1\sigma\) level in \((x,y)\)'' with single-scatter
+electron recoils of similar size and
+location~\cite{LZ:2026axp}. Separating the two hypotheses therefore rests
+on the expected rate rather than on the event's pulse shape or position,
+which is why the size of that expectation is the quantity at issue.
 
 Our central result is that the published characterisation of the
 response does not determine the probability that matters, and carries no
@@ -119,8 +138,9 @@ the electron-recoil (ER) contribution out of the negligible range, and
 region (\cref{sec:leak}). These families are not offered as competing
 physical models of the liquid-xenon response, and the range they span is
 not a confidence interval on the leakage. They are constructive
-counterexamples: distributions that satisfy the constraints the
-published characterisation imposes while giving different probabilities
+counterexamples: distributions that satisfy the central characterisation
+defined in \cref{sec:family}---our summary of the released model, not an
+accuracy the collaboration claims---while giving different probabilities
 in the extreme tail. What is at issue throughout is therefore what the
 published summary of the response determines, not whether the released
 model is right, and not the collaboration's internal calibration data;
@@ -195,8 +215,7 @@ tagged release, because the \texttt{EFT2024} parameter vector selects a
 branch of \texttt{RecombOmegaER} (the \(\log_{10}N_q\) two-component
 form, chosen when the component centre exceeds unity) that the earlier
 releases do not contain. Every number below is reproducible at that
-commit. What ties that commit to the Letter should be stated rather than
-assumed, because it is circumstantial: the configuration is named for the
+commit. What ties that commit to the Letter is circumstantial: the configuration is named for the
 analysis, it carries the Letter's detector parameters, and it was added to
 the public repository shortly before the preprint appeared. We have not
 established that it is the build the collaboration ran,
@@ -205,7 +224,8 @@ of \cref{sec:leak} would change---though the identifiability result of
 \cref{sec:family} would not, since it needs only some definite response to
 deform. The driver, scan and analysis scripts are archived at
 DOI~\textsc{\href{https://zenodo.org/records/23318901}{10.5281/zenodo.23318901}}~\cite{Archive}, as described in the
-code and data availability statement below. \end{sloppypar}
+code and data availability statement below. 
+\end{sloppypar}
 
 Three distinct regions appear throughout the analysis. The \emph{WS RoI}
 is the search region of the Letter, \(3<\mathrm{S1c}<600\)~phd,
@@ -215,7 +235,7 @@ where no other region is in play; regions belonging to other analyses
 are named explicitly. The \emph{comparison region} is the
 \(500<\mathrm{S1c}<600\)~phd subset of the WS RoI shown in the lower
 panel of Fig.~5 of the Letter, for which the expectation
-\(0.0106\pm0.0008\) counts is quoted; the event lies here. That panel
+\(0.0106\pm0.0008\) counts is quoted; the event lies here. The lowest panel
 carries no label of its own in v1 of the Letter: the figure is stated to
 cover three \(\mathrm{S1c}\) ranges, the upper two are marked
 \(\mathrm{S1c}<250\)~phd and \(250<\mathrm{S1c}<500\)~phd, and the WS
@@ -270,7 +290,7 @@ Letter quotes \(g_1=0.110\pm0.002\) phd/photon),
 With \(W=13.532\)~eV, the mean energy per quantum at these conditions,
 the observed quanta correspond to a parent energy
 \(E=N_qW=69.84\)~\keVee. The released simulation returns an
-exciton-to-ion ratio \(\rho_{ex}=N_{ex}/N_i=0.1812\), so the number of
+exciton-to-ion ratio \(\rho_{ex}=N_{ex}/N_i=0.181\), so the number of
 electron--ion pairs created before recombination is
 \(N_i=N_q/(1+\rho_{ex})=4369\). The surviving charge is
 \(N_e=269\)~e\(^-\), so the recombination fraction implied by the
@@ -296,10 +316,14 @@ configuration. At \(N_q\simeq5.2\times10^{3}\) the model returns
 define the recombination-fluctuation width \(\omega\) by
 \begin{align}
     \label{eq:e5}
-    \omega\;&=\;\frac{\sqrt{\mathrm{\texttt{Variance}}-r(1-r)N_i}}{N_i}\;,
+    \omega\;&=\;\frac{\sqrt{\mathrm{\texttt{Variance}}
+        -\bar{r}(1-\bar{r})N_i}}{N_i}\;,
 \end{align}
-the subtracted term being the binomial contribution to the variance;
-this is the fractional standard deviation of the recombination
+the subtracted term being the binomial contribution to the variance.  The
+recombination fraction here is \(\bar{r}\), the \texttt{recombProb} the
+model returns at that \(N_q\) and not the \(r=0.939\) the event itself
+implies; substituting the latter does not reproduce \(\omega\).  It
+is the fractional standard deviation of the recombination
 probability at fixed \(N_q\), as obtained from the implementation. At
 the simulated energy, \(E=70.95~\mathrm{keV_{ee}}\), Eq.~\eqref{eq:e5}
 gives \(\sigma_{N_e}=\sqrt{\texttt{Variance}}=208.5\)~e\(^-\). At the
@@ -332,9 +356,9 @@ with \(\Phi\) the standard normal CDF, location \(\xi\), scale
 reduces to a Gaussian, and it is the \(\kappa=2\) member of the family
 introduced later as \cref{eq:family}. Writing \(\mu(E)=Q_y(E)\,E\) for
 the mean charge, \(\sigma_{N_e}(E)\) for the width of
-\cref{eq:skewnormal}, and \(\alpha(E)=\gamma_\mathrm{ER}\) for the shape
-parameter, the location and scale that reproduces the first two moments
-are
+\cref{eq:skewnormal}, and taking \(\gamma_\mathrm{ER}(E)\) for its shape
+parameter \(\alpha\), the location and scale that reproduces the first two
+moments are
 \begin{align}
     \label{eq:5a}
     \delta\;&=\;\frac{\alpha}{\sqrt{1+\alpha^{2}}}\,,\qquad    
@@ -380,6 +404,24 @@ the window. At the event-conditioned energy, \cref{eq:5a} gives
 \(\delta=0.884\), \(\omega_\mathrm{sn}=288.0\) and
 \(\xi=1034.6\)~e\(^-\), and \cref{eq:5b} returns \(P=1.3\times10^{-7}\).
 
+\begin{table}[t]
+\begin{center}
+\begin{tabular}{p{0.11\textwidth}p{0.34\textwidth}p{0.44\textwidth}}
+\toprule
+Quantity & Meaning & Where it is specified\\
+\midrule
+\(\alpha_1,\alpha_2\) & skew parameters of \(\sigma_p(x)\) & Supplement Eq.~4 / Table~S4\\
+\(\omega\) & recombination fluctuation & Eq.~4 and implementation differ by 1.475\\
+\(\gamma_\mathrm{ER}\) & skew-normal \emph{shape} parameter of the \(N_e\) sampling, which the implementation names a skewness; the standardised skewness it implies is \(\gamma_1=0.4232\) & Implementation (LUX Run04 model)\\
+\texttt{OldW13eV} & \(W\)-value convention & Released configuration\\
+\(m_6\) & ER-yield sentinel, not coefficient & Table~S3 and configuration differ in sign\\
+\bottomrule
+\end{tabular}
+\end{center}
+\caption{Provenance of values and conventions required to perform the calculation leading to \cref{fig:f2}.}
+\label{tab:tab1}
+\end{table}
+
 The single free quantity is the overall normalisation \(K\) which we fix
 by comparison against direct simulation of \(1.1\times10^{10}\) events
 at 24 energies spanning 45--\(110\)~\keVee, accumulating 935 leakage
@@ -393,7 +435,7 @@ of \(K\) is closed-form, \(\hat{K}=\sum_i n_i\big/\sum_i p_iT_i\). It
 gives 
 \begin{align} 
 	\label{eq:e6} K\;&=\;0.937\pm0.031\,,\qquad
-D/\mathrm{dof}\;=\;0.91\quad(20.8/23,\;p=0.59)\;, 
+D/\mathrm{dof}\;=\;0.9\quad(20.8/23,\;p=0.59)\;, 
 \end{align} 
 with \(D\) the Poisson deviance, which is the appropriate statistic for
 counts this small. All 24 points enter; none has zero counts against the
@@ -412,7 +454,9 @@ few-\(\sigma\) tail included, with a single normalisation constant fixed
 to a few per cent. Residual structure at the edges of the S1c acceptance
 window is attributable to \(N_q\) (Fano) smearing, which the analytic
 representation omits. The integrals of \cref{sec:leak} use the simulated
-points directly and are unaffected. 
+points directly and are unaffected. Reproducing the calculation requires 
+the values of five quantities and a convention. We document each in 
+\cref{tab:tab1}. 
 
 \begin{figure}[t]
 \centering
@@ -428,22 +472,6 @@ response model rather than of the event's particular energy.}
 \label{fig:f2}
 \end{figure}
 
-Reproducing the calculation requires the values of five quantities and a
-convention. We document each, and where it is to be found. 
-\begin{center}
-\begin{tabular}{p{0.11\textwidth}p{0.34\textwidth}p{0.44\textwidth}}
-\toprule
-Quantity & Meaning & Where it is specified\\
-\midrule
-\(\alpha_1,\alpha_2\) & skew parameters of \(\sigma_p(x)\) & Supplement Eq.~4 / Table~S4\\
-\(\omega\) & recombination fluctuation & Eq.~4 and implementation differ by 1.475\\
-\(\gamma_\mathrm{ER}\) & skew-normal \emph{shape} parameter of the \(N_e\) sampling, which the implementation names a skewness; the standardised skewness it implies is \(\gamma_1=0.4232\) & Implementation (LUX Run04 model)\\
-\texttt{OldW13eV} & \(W\)-value convention & Released configuration\\
-\(m_6\) & ER-yield sentinel, not coefficient & Table~S3 and configuration differ in sign\\
-\bottomrule
-\end{tabular}
-\end{center}
-
 Equation~4 of the Supplement gives \(\sigma_p(x)\), \(x=\log_{10}N_q\), as a sum of two
 skew-Gaussians,
 \begin{align}
@@ -454,7 +482,7 @@ skew-Gaussians,
 \end{align}
 with amplitudes \(A_i\), centres \(\mu_i\), widths \(\sigma_i\) and skew
 parameters \(\alpha_i\) taken
-from Table~S4: \(A_1=0.03174\), \(\mu_1=2.588\), \(\sigma_1=0.3627\),
+from Table~S4 of the Supplement: \(A_1=0.03174\), \(\mu_1=2.588\), \(\sigma_1=0.3627\),
 \(\alpha_1=-0.3583\) and
 \(A_2=0.06211\), \(\mu_2=5.200\), \(\sigma_2=1.359\),
 \(\alpha_2=-2.599\).
@@ -493,7 +521,15 @@ spectrum and acceptance of \cref{sec:leak}, the published form of Eq.~4
 of the Supplement would give an electron-recoil contribution of \(0.60\)
 counts in the comparison region, far above the total of
 \(0.0106\) counts the Letter quotes for all components. Hence, we use the
-implementation value throughout. The argument is one-directional and we do
+implementation value throughout. A second consideration points the same
+way. The Supplement introduces the two-component form of Eq.~4 precisely
+because the single skewed Gaussian of NEST v2.4.0 ``was found not to
+reproduce the measured ER-band widths across the full calibration energy
+range'', and records that the replacement ``provides good agreement with
+the measured ER-band widths across the calibrated range''. The two
+readings of Eq.~4 differ by \(1.475\) in \(\omega\) and so cannot both
+reproduce those widths; the claim of agreement is made for whichever of
+them the collaboration evaluated. The argument is one-directional and we do
 not stretch it: the printed form is \emph{excluded} by the published total,
 while the implementation value is merely \emph{compatible} with it, as any
 value giving an electron-recoil contribution below about \(0.01\) counts
@@ -509,16 +545,21 @@ background.
 Table~S4 of the Letter publishes \(\alpha_1=-0.3583\) and \(\alpha_2=-2.599\). These are
 the skew parameters of the \emph{function} \(\sigma_p(x)\), not of the
 \(N_e\) distribution. The executable model applies a separate shape
-parameter, \(\gamma_\mathrm{ER}\), to the \(N_e\) sampling, taken from a
-LUX Run04 parametrisation; at the event-conditioned energy it evaluates to
+parameter, \(\gamma_\mathrm{ER}\), to the \(N_e\) sampling, taken from the
+LUX Run04 skewness model of Sec.~2.2.3 of Ref.~\cite{Szydagis:2022ikv};
+at the event-conditioned energy it evaluates to,
 \(\gamma_\mathrm{ER}=1.892\). The implementation calls this a skewness and
 we keep its name, but it is the skew-normal shape parameter of
 \cref{eq:5a} and not a standardised skewness: the standardised skewness
 of \(N_e\) that it implies is \(\gamma_1=0.4232\), and it is that
 quantity, not \(\gamma_\mathrm{ER}\), which the families below reproduce
-exactly. The distinction is the same one this paragraph draws between
-\(\gamma_\mathrm{ER}\) and the \(\alpha_i\), and it is worth drawing
-twice. We use the evaluated value
+exactly. That model is not switched on by default in later versions of the
+code, so its being active here is a property of the configuration rather
+than of NEST, and we establish it from the scan: the standardised skewness
+returned at the twenty-four scan energies is nowhere near zero and agrees
+with \(\gamma_1(\gamma_\mathrm{ER}(E))\) to about one per cent, which
+also fixes the convention, a standardised skewness being bounded by
+\(0.9953\). We use the evaluated value
 rather than the rounded \(1.9\) throughout, so that the family
 construction, the figures and the leakage integrals all rest on the same
 response. Running it through
@@ -556,31 +597,37 @@ of \(4\sigma\) from the mean of the ER and NR bands'' and states that
 attributing them to interactions near the walls. The model is therefore
 fitted to calibration data inside \(4\sigma\), and the background
 expectation for the comparison region is evaluated just outside it. The
-Letter separately places the event itself \(6.7\sigma\) below the median
+Letter separately places the event itself \(1.5\sigma\) below the median of
+the modelled NR band at its \(\mathrm{S1c}\) and \(6.7\sigma\) below the median
 of the modelled ER band---a different measure from the \(4.1\sigma\)
 above, and not to be reconciled with it. That figure is the event's own
 displacement from the ER band median at fixed \(\mathrm{S1c}\), in units
 of the band width in \(\log_{10}\mathrm{S2c}\), where the band mixes
 parent energies, whereas \(4.1\sigma\) is the displacement of the
-\emph{ceiling} from the mean of \(N_e\) at fixed \(N_q\). Both say the
-inference sits outside the tuned range; neither is a restatement of the
-other. We draw no inference from the
+\emph{ceiling} from the mean of \(N_e\) at fixed \(N_q\). Only the first is
+commensurate with the \(4\sigma\) of the calibration cut, which is stated in
+that same band coordinate; the \(4.1\sigma\) is a measure of where our
+leakage integral is evaluated within our own conditional distribution, and we
+do not offer it as evidence of lying outside the calibrated region. We draw no inference from the
 exclusion of those points, which is a sensible precaution against wall
-leakage and is not a claim about the tail. The point is narrower: the
-region the inference relies on is, by construction, outside the region
-the calibration data were allowed to constrain, which is the
-circumstance in which the question of this section arises at all.
+leakage and is not a claim about the tail. The point is narrower still: the
+probability the background expectation rests on is reached by extrapolating
+the calibrated response to \(\mathcal{O}(10^{-7})\), and the published
+information examined here does not quantify the uncertainty of that
+extrapolation. That is the circumstance in which the question of this
+section arises, and it does not require the two displacements to be
+mapped onto one another.
 
 The question this section asks is what the published characterisation of
 that response determines about the probability at such a displacement.
-We address it by constructing families of distributions that reproduce
-the published characterisation and examining their behaviour in the
-tail. These families are not proposed as physical alternatives for the
+We address it by constructing families of distributions that reproduce the
+central characterisation defined below and examining their behaviour in
+the tail. These families are not proposed as physical alternatives for the
 liquid-xenon response, and the range they exhibit is not a confidence
 interval or a model-averaged uncertainty. They are counterexamples to
-identifiability: explicit distributions that satisfy the published
-summary constraints while producing substantially different
-probabilities in the relevant extreme tail. Which tail shapes are
+identifiability: explicit distributions that satisfy that benchmark while
+producing substantially different probabilities in the relevant extreme
+tail. Which tail shapes are
 physically realised is a question that additional response information
 would settle, and one we do not address.
 
@@ -635,13 +682,15 @@ the shape of the tail. We characterise each member by two quantities:
 the largest fractional deviation of its \(10\), \(50\), and \(90\%\)
 quantiles from those of the executable model, and the resulting tail
 probability \(P(N_e\le409)\), which is what determines the background
-expectation. The table below gives both, together with the ratio of the
+expectation. \Cref{tab:family} gives both, together with the ratio of the
 tail probability to the executable model's and the corresponding
 electron-recoil contribution, for a range of deviations from \(0.16\%\)
 to \(1.08\%\). The heavier-tail branch, \(\kappa<2\), is tabulated in
 more detail than the lighter, \(\kappa>2\), because the question at
 issue is whether the background could be larger than the executable
 model predicts, not smaller. 
+
+\begin{table}
 \begin{center} 
 \begin{tabular}{crrrrrr}
 \toprule 
@@ -657,6 +706,24 @@ model predicts, not smaller.
 \bottomrule 
 \end{tabular} 
 \end{center}
+\caption{Members of the one-parameter family of Eq.~\eqref{eq:family}.
+  Each row is the member whose generalised-normal shape parameter is
+  \(\kappa\); the row \(\kappa=2\) is the executable model itself. The
+  second column is the largest fractional shift in the \(10\), \(50\),
+  and \(90\%\) quantiles of \(N_e\) from those of the executable model,
+  \(\max_p |x_p - x_p^{\rm NEST}| / x_p^{\rm NEST}\). The third is the
+  largest fractional deviation in the probability density over the
+  same interval. The fourth is the tail probability
+  \(P(N_e\le409)\) at the event-conditioned energy; the fifth is the
+  ratio \(R\) of that probability to the executable model's; the sixth
+  is the corresponding electron-recoil contribution
+  \(N^{\rm ER}_{\rm leak} = R \times 1.84\times10^{-4}\) counts, the
+  baseline obtained in Sec.~\ref{sec:leak}. The final column, \(R_{\rm
+  ev}\), is the ratio of probability densities at the event's own
+  charge, \(N_e = 268.6\)~e\(^-\), which is the quantity an unbinned
+  likelihood weighs.}
+\label{tab:family}
+\end{table}
 
 \noindent The second column is the largest fractional \emph{shift} in the
 10, 50, and 90\% quantiles of \(N_e\) relative to \(\kappa=2\), that is,
@@ -696,7 +763,7 @@ degeneracy directly.
 \caption{Members of the family of \cref{eq:family} with mean, standard
     deviation and standardised skewness fixed at the executable model's
     values. Through the shaded \(10\)--\(90\%\) NEST interval at
-    \(E=\)69.84 \keVee  the curves are not
+    \(E=\)69.84 \keVee\  the curves are not
     resolved by the central characterisation (quantiles agree
     to \(\sim1\%\); the inset shows the densities on a linear scale). Below
 \(N_e\simeq500\) their probability densities separate by about three
@@ -710,7 +777,7 @@ probability \emph{density} over the same interval. Within each branch
 both deviations increase monotonically with \(|\kappa-2|\), but the
 heavier-tail branch deviates more than the lighter one at equal
 \(|\kappa-2|\). Both the density and quantile maxima occur at the
-\(10\)th percentile, the lowest of the three quantiles, where the tails begin to
+\(10\)\textsuperscript{th} percentile, the lowest of the three quantiles, where the tails begin to
 separate, and the deviation is much smaller through the bulk. A shape
 fit to high-statistics calibration data could discriminate among these
 families at the level of the density, whereas the published summary of
@@ -759,57 +826,6 @@ independent constructions. Unlike the other two families it does not
 contain the skew-normal as a member, so it tests whether the result
 survives when the executable model is not even available as a limit.
 
-\Cref{fig:ratio} plots the tail probability against agreement with the
-quantile shift defined above for all three families: the quantile
-deviation is the quantity the published characterisation constrains, and
-the ratio is what the inference depends on. The two kernel families lie
-close to each other over most of the range, agreeing to \(3\%\) at
-\(0.8\%\) deviation and diverging to \(36\%\) by \(1.2\%\), where both
-are already far above the executable model. The Johnson \(S_U\) family rises more steeply and
-sits above them, by a factor of \(1.8\) at \(0.6\%\) deviation and
-\(2.4\) at \(1.0\%\):
-
-To test whether the growth of the ratio, \(R\), with the quantile
-deviation is a property of the construction or of the constraint set, we
-compare the three families at matched deviation. For each family we
-solve for the parameter value that gives a specified shift in the 10,
-50, and 90\% quantiles of \(N_e\) and evaluate the corresponding tail
-ratio; the rows below give that comparison at four deviations spanning
-sub-percent agreement. 
-\begin{center} 
-\begin{tabular}{crrrr} 
-\toprule
-quantile deviation & generalised normal & skew-\(t\) & Johnson \(S_U\) & spread\\ 
-\midrule 
-\(0.6\%\) & 102 & 86 & 158 & \(\times1.8\)\\ 
-\(0.8\%\) & 218 & 211 & 464 & \(\times2.2\)\\
-\(1.0\%\) & 404 & 485 & 980 & \(\times2.4\)\\ 
-\(1.2\%\) & 706 & 957 & 1613 & \(\times2.3\)\\ 
-\bottomrule 
-\end{tabular} 
-\end{center}
-\noindent The entries in the middle three columns are tail probabilities
-relative to the executable model, \(P(N_e\le409)/P_{\rm NEST}\),
-evaluated at the quantile deviation indicated. The final column gives
-the ratio of the largest to the smallest entry in each row.
-
-
-Three families spanning two construction mechanisms therefore
-align within a factor of about two at matched agreement with the
-quantile shift, while all give ratios of order \(10^2\) at sub-percent
-agreement. Across the three families tested the relationship between
-quantile agreement and tail ratio is approximately family-independent,
-even though the tail ratio itself varies by three orders of magnitude
-over the range scanned. That the correspondence survives the change of
-functional form points to the moment constraints, rather than the choice
-of form, as what sets it; the residual factor-of-two spread is itself a
-measure of what the published characterisation leaves open. An increase
-of \(16.6\%\) in \(\sigma_{N_e}\) brings the electron-recoil
-contribution to the total quoted for the region; a change in tail shape
-reaching the same place alters those quantiles by about \(0.5\%\). The tail probability is therefore determined by the shape
-of the response at the relevant displacement to a much greater degree
-than by its width.
-
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.72\textwidth]{lz_ratio_vs_deviation.pdf}
@@ -833,7 +849,79 @@ than by its width.
 	dotted line marks where the electron-recoil contribution of
 	\cref{sec:leak} would equal the total background quoted for the
 	comparison region, reached at a quantile deviation of about half
-a percent.} \label{fig:ratio} \end{figure}
+a percent.} 
+\label{fig:ratio} 
+\end{figure}
+
+\Cref{fig:ratio} plots the tail probability against agreement with the
+quantile shift defined above for all three families: the quantile
+deviation is the quantity the central characterisation pins down, and the
+ratio is what the inference depends on. The two kernel families lie
+close to each other over most of the range, agreeing to \(3\%\) at
+\(0.8\%\) deviation and diverging to \(36\%\) by \(1.2\%\), where both
+are already far above the executable model. The Johnson \(S_U\) family rises more steeply and
+sits above them, by a factor of \(1.8\) at \(0.6\%\) deviation and
+\(2.4\) at \(1.0\%\):
+
+To test whether the growth of the ratio, \(R\), with the quantile
+deviation is a property of the construction or of the constraint set, we
+compare the three families at matched deviation. For each family we
+solve for the parameter value that gives a specified shift in the 10,
+50, and 90\% quantiles of \(N_e\) and evaluate the corresponding tail
+ratio; the rows in \cref{tab:families} give that comparison at four 
+deviations spanning sub-percent agreement. 
+
+\begin{table}
+\begin{center} 
+\begin{tabular}{crrrr} 
+\toprule
+quantile deviation & generalised normal & skew-\(t\) & Johnson \(S_U\) & spread\\ 
+\midrule 
+\(0.6\%\) & 102 & 86 & 158 & \(\times1.8\)\\ 
+\(0.8\%\) & 218 & 211 & 464 & \(\times2.2\)\\
+\(1.0\%\) & 404 & 485 & 980 & \(\times2.4\)\\ 
+\(1.2\%\) & 706 & 957 & 1613 & \(\times2.3\)\\ 
+\bottomrule 
+\end{tabular} 
+\end{center}
+\caption{Tail-probability ratios for the three families of
+  Eqs.~\eqref{eq:family}, \eqref{eq:family2} and \eqref{eq:family3},
+  compared at matched agreement with the central characterisation.
+  Each row corresponds to a specified shift in the \(10\), \(50\), and
+  \(90\%\) quantiles of \(N_e\); within a row, each family's shape
+  parameter is solved so that its largest fractional quantile shift
+  from the executable model equals the value in the first column. The
+  three middle columns give \(P(N_e \le 409)/P_{\rm NEST}\), the tail
+  probability of the family member relative to the executable model at
+  the event-conditioned energy. The final column is the ratio of the
+  largest to the smallest of the three entries in that row. The rows
+  are chosen to span sub-percent agreement; the corresponding values
+  are plotted in Fig.~\ref{fig:ratio}.}
+\label{tab:families}
+\end{table}
+
+\noindent The entries in the middle three columns are tail probabilities
+relative to the executable model, \(P(N_e\le409)/P_{\rm NEST}\),
+evaluated at the quantile deviation indicated. The final column gives
+the ratio of the largest to the smallest entry in each row.
+
+
+Three families spanning two construction mechanisms therefore
+align within a factor of about two at matched agreement with the
+quantile shift, while all give ratios of order \(10^2\) at sub-percent
+agreement. Across the three families tested, the relationship between
+quantile agreement and tail ratio is approximately family-independent,
+even though the tail ratio itself varies by three orders of magnitude
+over the range scanned. That the correspondence survives the change of
+functional form points to the moment constraints, rather than the choice
+of form, as what sets it; the residual factor-of-two spread is itself a
+measure of what the published characterisation leaves open. An increase
+of \(16.6\%\) in \(\sigma_{N_e}\) brings the electron-recoil
+contribution to the total quoted for the region; a change in tail shape
+reaching the same place alters those quantiles by about \(0.5\%\). The 
+tail probability is therefore determined by the shape of the response 
+at the relevant displacement to a much greater degree than by its width.
+
 
 
 The empirical objection to this line of reasoning, quoted in
@@ -847,8 +935,32 @@ that is \(N_e=578\)~e\(^-\); the lowest point nearby, at
 outside the region. The interval observed to be empty is therefore
 \(269<N_e<578\), between the event and the lower edge of the population.
 Folding the parent spectrum of \cref{sec:leak} through it, we get the
-following table:
+figures in \cref{tab:gap}.
 
+As the table shows, zero events is the expected outcome for 
+every family considered, including those whose tail probability exceeds 
+the nominal one by a factor of several hundred. The heaviest tail in the 
+table would leave the interval empty half the time; at four times the 
+present exposure a null result there would disfavour it at the few-per-cent
+level. The one input taken from Fig.~4 of the Letter is the lower edge of 
+the population at \(\log_{10}\mathrm{S2c}=4.30\); reading it at \(4.35\) or 
+\(4.40\) instead raises the heaviest family's expectation to \(1.6\) or \(3.5\)
+counts, at which point a null observation would begin to tell against
+it, while reading it at \(4.25\) lowers it to \(0.33\). The conclusion that
+no family is excluded holds for any edge at or below \(4.35\). The
+observation is consistent with the nominal response and with every
+alternative we construct, and does not discriminate between them.
+
+The reason is one of scale rather than of selection. The same
+calculation gives \(2.3\times10^{3}\) electron recoils in this
+\(\mathrm{S1c}\) slice across the band as a whole, which is why the
+population there is a continuum; the interval at issue lies several
+standard deviations below that bulk while remaining far above the
+displacement at which the leakage probability is defined. An observation
+over such an interval separates only models differing by orders of
+magnitude more than these do.
+
+\begin{table}
 \begin{center}
 \begin{tabular}{crr}
 \toprule
@@ -863,31 +975,21 @@ following table:
 \bottomrule
 \end{tabular}
 \end{center}
-
-\noindent Zero events is the expected outcome for every family
-considered, including those whose tail probability exceeds the nominal
-one by a factor of several hundred. The heaviest tail in the table would
-leave the interval empty half the time; at four times the present
-exposure a null result there would disfavour it at the few-per-cent
-level. The one input
-taken from Fig.~4 of the Letter is the lower edge of the population at
-\(\log_{10}\mathrm{S2c}=4.30\); reading it at \(4.35\) or \(4.40\)
-instead raises the heaviest family's expectation to \(1.6\) or \(3.5\)
-counts, at which point a null observation would begin to tell against
-it, while reading it at \(4.25\) lowers it to \(0.33\). The conclusion that
-no family is excluded holds for any edge at or below \(4.35\). The
-observation is consistent with the nominal response and with every
-alternative we construct, and does not discriminate between them.
-
-The reason is one of scale rather than of selection. The same
-calculation gives \(2.4\times10^{3}\) electron recoils in this
-\(\mathrm{S1c}\) slice across the band as a whole, which is why the
-population there is a continuum; the interval at issue lies several
-standard deviations below that bulk while remaining far above the
-displacement at which the leakage probability is defined. An observation
-over such an interval separates only models differing by orders of
-magnitude more than these do.
-
+\caption{Expected counts in the visible gap between the event and the
+  lower edge of the observed population. For each family member,
+  identified by its shape parameter \(\kappa\), the second column is
+  the number of events the member predicts in the interval
+  \(269 < N_e < 578\), obtained by folding the parent spectrum of
+  Sec.~\ref{sec:leak} through that interval. The third column is the
+  Poisson probability of observing zero events given that expectation,
+  \(P(0) = e^{-\lambda}\). The interval is defined by the event at
+  \(N_e = 269\)~e\(^-\) and the observed population edge at
+  \(\log_{10}\mathrm{S2c} = 4.30\), corresponding to
+  \(N_e = 578\)~e\(^-\); the lowest point nearby, at
+  \(\log_{10}\mathrm{S2c} = 4.25\), lies at
+  \(\mathrm{S1c} = 495\)~phd and so outside the comparison region.}
+\label{tab:gap}
+\end{table}
 
 \section{The electron-recoil contribution to the expected background}%
 \label{sec:leak}
@@ -955,8 +1057,9 @@ internal-\(\beta\) events of Table~I of the Letter. The counts
 themselves are not transported: Ref.~\cite{Bkg} reports the first
 science run at 193~V/cm over 60 live days, whereas the Letter reports
 220 live days, at the \(96.5\)~V/cm of the released
-configuration~\cite{Recomb}; the Letter does not itself state the drift
-field of this exposure. The absolute rates therefore differ while the
+configuration~\cite{Recomb}; the Letter states no drift field for this
+exposure in its text, though Table~S3 of the Supplement quotes the NEST
+defaults it departs from ``at 97 V/cm''. The absolute rates therefore differ while the
 relative composition of the radon chains and \(^{85}\)Kr is expected to
 be stable. The remaining components are taken directly from Table~I of
 the Letter; ``\(\nu\)~ER'' denotes elastic scattering of solar neutrinos
@@ -970,11 +1073,21 @@ which the thirteen rows of the table close exactly; the \(1713\pm39\)
 printed at the foot is the post-fit total, which the fit raises above
 the expectation, so it is not the figure a reconstruction of the
 expectation should be compared with. The \(59.9\) counts this
-reconstruction omits are likewise all accounted for in the table, and it
-is worth saying what they are and why. Of them, \(0.2\) are the
-nuclear-recoil entries---atmospheric and \(^{8}\)B neutrinos and
-MSSI---which are not part of the \(\beta\)-continuum parent population
-we reconstruct. The other \(59.7\) are electron-recoil components. Three
+reconstruction omits are likewise all accounted for in the table. Of them,
+\(0.2\) are the three entries that are not \(\beta\) continuum: atmospheric
+and \(^{8}\)B neutrinos, which are nuclear recoils, and MSSI, which is a pair
+of electron recoils sharing a single ionisation signal and so appears
+nuclear-recoil-like without being a nuclear recoil. None is part of the parent
+population we reconstruct. The Letter treats the MSSI interpretation of this
+event at length. It reconstructs the two deposits such an event would require,
+notes that a first scatter of only \(\sim\!12\)~keV more than \(20\)~cm from
+the boundaries of the TPC is unlikely on \(\gamma\)-ray attenuation grounds,
+finds the event's pulse shape less consistent with a reverse-field-region MSSI
+than with a recoil at the reconstructed position, and reports that its
+\(\mathrm{S1}\) hit pattern cannot separate a single scatter there from a wall
+MSSI; the category is otherwise held down by its rate, \((4.9\pm4.9)\times
+10^{-3}\) counts in Table~I. That is a distinct mechanism from the continuum
+leakage considered here, and we take no view on it. The other \(59.7\) are electron-recoil components. Three
 are line sources outside the window or at its edge: \(^{83m}\)Kr
 (\(17.1\) counts, at \(41.5\)~keV) and \(^{127}\)Xe\,\(+\,^{125}\)Xe
 (\(1.5\)) lie below it, and accidental coincidences (\(2.7\)) are not a
@@ -1007,13 +1120,14 @@ from \(123.2\) to \(121.2\) per \keVee, a change of \(1.7\%\). The
 ambiguity is bounded by that and is far inside the twenty per cent
 assigned below.
 
+\begin{table}
 \begin{center}
 \begin{tabular}{lrrrr}
 \toprule
 Component & RoI counts & \(\mathrm{d}N/\mathrm{d}E\) (RoI) & window/RoI & \(\mathrm{d}N/\mathrm{d}E\) (window)\\
 \midrule
-\(^{214}\)Pb (\(Q=\)\SI{1019}{keV})\(^{\dagger}\) & 1027.7 & 52.97 & 1.057 & 56.00\\
-\(^{212}\)Pb (\(Q=\)\SI{574}{keV})  &  112.8 &  5.81 & 0.973 &  5.66\\
+\(^{214}\)Pb (\(Q=\)\SI{1018}{keV})\(^{\dagger}\) & 1027.7 & 52.97 & 1.057 & 56.00\\
+\(^{212}\)Pb (\(Q=\)\SI{569.1}{keV})  &  112.8 &  5.81 & 0.973 &  5.66\\
 \(^{85}\)Kr  (\(Q=\)\SI{687}{keV})  &  200.5 & 10.33 & 0.949 &  9.82\\
 \(^{136}\)Xe \(2\nu\beta\beta\) &  110.0 &  5.67 & 7.491 & 42.47\\
 \(^{14}\)C   (\(Q=\)\SI{156}{keV})  &   55.3 &  2.85 & 0.720 &  2.05\\
@@ -1024,6 +1138,24 @@ Total (window)            &      &      &      & 123.2\\ \bottomrule
 \noindent\(^{\dagger}\)\,We use the ENSDF ground-state
 \(Q\)-value~\cite{ENSDF}; evaluations differ by a few keV, which is
 immaterial for a ratio taken far below the endpoint.
+\caption{The parent spectrum over the window, by component. The six
+  rows are the components that contribute to the continuum
+  electron-recoil background; the \(^{124}\)Xe and \(^{125}\)I
+  double-vacancy lines that also fall in the window are discussed in
+  the text and excluded here. The first column gives the component and
+  its \(\beta\)-decay \(Q\)-value; the second gives the number of
+  expected events in the WS RoI, as tabulated in Table~I of the
+  Letter~(for \(^{214}\)Pb, \(^{212}\)Pb and \(^{85}\)Kr, the entries
+  are obtained by applying the composition of Ref.~\cite{Bkg} to the
+  combined internal-\(\beta\) total). The third column is the RoI count
+  divided by the \(19.40\)~keV\(_{ee}\) acceptance width; the fourth
+  is the ratio of the spectral density in the window to the average
+  over that acceptance; and the fifth is the product of the third and
+  fourth. The Total entry applies to the final column only.
+  Units are counts per keV\(_{ee}\) for the two \(\mathrm{d}N/\mathrm{d}E\)
+  columns and dimensionless for the window/RoI column.}
+\label{tab:parent}
+\end{table}
 
 \noindent The \(\mathrm{d}N/\mathrm{d}E\) columns are in counts per
 \keVee; the window/RoI column is dimensionless; the
@@ -1059,7 +1191,7 @@ spectrum in the standard form~\cite{KotilaIachello}, \((Q-T)^5\) times the
 convolution of \(F(Z,\epsilon)p\epsilon\) over the two electrons with
 \(Z=56\); the Primakoff-Rosen~\cite{Primakoff:1959chj} closed form would give \(7.88\) in place of
 7.49, a 5\% difference that moves the total by 1.8\%. Atomic
-exchange has not been calculated for this isotope, it has been computed
+exchange has not been calculated for this isotope; it has been computed
 for \(^{100}\)Mo~\cite{Nitescu}, where it produces a steep low-energy rise
 in the single-electron spectrum of the kind seen in the \(\beta\)
 calculations above. Since it would enhance both of our intervals the
@@ -1102,9 +1234,14 @@ overestimated and every ratio in the table rises together. The
 associated data release~\cite{LZdata} comprises the
 effective-field-theory limit curves and does not include the selection
 efficiency or the event-level data in
-\(\{\mathrm{S1c},\log_{10}\mathrm{S2c}\}\); both were provided with the
-WS2024 release~\cite{WS2024}, so the omission is of format rather than
-of principle and could be repaired easily. Since the effect is common to
+\(\{\mathrm{S1c},\log_{10}\mathrm{S2c}\}\). Neither was released with the
+WS2024 analysis~\cite{WS2024} either: what that record supplies is a
+\textsc{nest} v2.4.0 header file reproducing its response models, its
+published efficiency is a nuclear-recoil signal efficiency rather than an
+electron-recoil selection efficiency, and its region of interest ends at
+\(\mathrm{S1c}=80\)~phd, far below the region at issue here. The precedent
+that release does set is for publishing the configuration itself, which is
+what item~4 below asks for. Since the effect is common to
 all components it does not cancel, and we regard it as the leading
 uncertainty on \(\mathrm{d}N/\mathrm{d}E\), ahead of any spectral-shape
 effect discussed above. One such effect deserves naming, since the
@@ -1132,7 +1269,7 @@ inside the parent window are excluded for the reasons given above, so
 \cref{eq:Nleak} is a lower bound on the electron-recoil contribution in
 that sense as well. The \(0.0106\pm0.0008\)
 counts quoted in the Letter cover all components, including accidental
-coincidences, multiple-scatter single-ionisation events and atmospheric
+coincidences, multiple-scintillation single-ionisation (MSSI) events and atmospheric
 neutrinos, and the electron-recoil contribution computed here sits
 comfortably below it.
 
@@ -1159,16 +1296,41 @@ direction that matters. The same run reproduces the quanta-level window
 integral of the archived scan to four figures, \(1.4968\times10^{-6}\)
 against \(1.4970\times10^{-6}\)~keV, which is what licenses the comparison.
 
-The effect on the ratios of \cref{sec:family} cannot be measured the same
-way, the scan existing only for the response the configuration implements.
-Modelling the two fluctuations and calibrating the model against
-\cref{eq:smear}, the ratios are compressed by \(7\%\) at \(\kappa=1.8\)
-rising to \(13\%\) at \(\kappa=1.4\). The compression and the rise in the
-absolute leakage act in opposite senses on the thresholds below and very
-nearly cancel: each \(\kappa\) there moves by under \(0.01\), so the
-thresholds are unchanged at the precision we quote them. We retain the
-quanta-level numbers throughout, as the conservative choice, and the
-measured comparison is in the archive.
+\begin{table} \begin{center} \begin{tabular}{lr} \toprule Variation &
+	Factor on \(N^\mathrm{ER}_\mathrm{leak}\)\\ \midrule
+	\(\sigma_{N_e}+5\%\) & \(\times4.2\)\\ \(\sigma_{N_e}+10\%\) &
+	\(\times14.4\)\\ \(\sigma_{N_e}+15\%\) & \(\times42.0\)\\
+\(\sigma_{N_e}+20\%\) & \(\times107\)\\ \(\gamma_{\rm ER}-0.35\) &
+\(\times6.3\)\\ \(\gamma_{\rm ER}+0.35\) & \(\times0.11\)\\ \bottomrule
+\end{tabular} \end{center} \caption{Factor by which the electron-recoil
+	contribution \(N^{\rm ER}_{\rm leak}\) changes under a finite
+	variation of the two response parameters to which the leakage is
+	most sensitive. The first column gives the variation: a
+	fractional increase in the response width \(\sigma_{N_e}\), or
+	an additive change in the event-level skewness \(\gamma_{\rm
+	ER}\) from its default value of \(1.892\). The second column is
+	the resulting factor on the per-decay probability, evaluated at
+	the event-conditioned energy with all other response quantities
+	held fixed. The response is strongly non-linear in the size of
+	the perturbation, so the entries do not scale simply with the
+	size of the variation; the effective logarithmic derivative
+	falls from \(31.0\) at zero variation to \(20.9\) at \(+20\%\),
+	and the table should be read in place of extrapolating
+Eq.~\eqref{eq:sensitivities}. Only upward width variations are
+tabulated: downward variations reduce the leakage.}
+\label{tab:sensitivity} 
+\end{table} 
+
+The effect on the ratios of \cref{sec:family} cannot be measured the
+same way, the scan existing only for the response the configuration
+implements. Modelling the two fluctuations and calibrating the model
+against \cref{eq:smear}, the ratios are compressed by \(7\%\) at
+\(\kappa=1.8\) rising to \(13\%\) at \(\kappa=1.4\). The compression and
+the rise in the absolute leakage act in opposite senses on the
+thresholds below and very nearly cancel: each \(\kappa\) there moves by
+under \(0.01\), so the thresholds are unchanged at the precision we
+quote them. We retain the quanta-level numbers throughout, as the
+conservative choice, and the measured comparison is in the archive.
 
 The expectation of \cref{eq:Nleak} rests on a per-decay probability
 \(P\simeq1.3\times10^{-7}\), a displacement of
@@ -1205,24 +1367,9 @@ for variations small enough that the fall to \(20.9\) across the
 interval is negligible.
 
 
-\begin{center}
-\begin{tabular}{lr}
-\toprule
-Variation & Factor on \(N^\mathrm{ER}_\mathrm{leak}\)\\
-\midrule
-\(\sigma_{N_e}+5\%\) & \(\times4.2\)\\
-\(\sigma_{N_e}+10\%\) & \(\times14.4\)\\
-\(\sigma_{N_e}+15\%\) & \(\times42.0\)\\
-\(\sigma_{N_e}+20\%\) & \(\times107\)\\
-\(\gamma_{\rm ER}-0.35\) & \(\times6.3\)\\
-\(\gamma_{\rm ER}+0.35\) & \(\times0.11\)\\
-\bottomrule
-\end{tabular}
-\end{center}
 
-\noindent The response to \(\gamma_\mathrm{ER}\) is asymmetric, and only
-upward width variations are tabulated; downward variations reduce the
-leakage, so these entries are the conservative side.
+The response to \(\gamma_\mathrm{ER}\) is asymmetric, and only upward
+width variations are tabulated in \cref{tab:sensitivity}.
 
 For a given target expectation we
 solve \(N^{\mathrm{ER}}_{\mathrm{leak}}(\kappa)=N^{\mathrm{ER}}_{\mathrm{leak}}\,
@@ -1234,6 +1381,7 @@ evaluated at that \(\kappa\). This uses the ratio at the event-conditioned
 energy, which \cref{sec:family} shows differs from the
 window-weighted value by at most two percent. The thresholds are
 
+\begin{table}
 \begin{center}
 \begin{tabular}{lrrr}
 \toprule
@@ -1246,6 +1394,21 @@ the quoted total              & 1.66 & \(0.47\%\) & ER alone reaches the quoted 
 \bottomrule
 \end{tabular}
 \end{center}
+\caption{The shape parameter \(\kappa\) at which the electron-recoil
+  contribution reaches specified fractions of the quoted background.
+  For each target in the first column, the second column gives the
+  value of \(\kappa\) in the family of Eq.~\eqref{eq:family} at which
+  \(N^{\rm ER}_{\rm leak}\) equals that target, obtained by solving
+  \(N^{\rm ER}_{\rm leak}(\kappa) = R(\kappa)\,N^{\rm ER}_{\rm leak}\)
+  continuously in \(\kappa\) rather than interpolating the family table;
+  the third column gives the corresponding quantile deviation from the
+  executable model's central characterisation. The nominal expectation
+  is \(1.74\%\) of the quoted total, so the first row lies below the
+  nominal and is reached only by a tail \emph{lighter} than the
+  executable model's; the rows below it are the ones at issue. The
+  final column is an interpretive gloss, not a derived quantity.}
+\label{tab:thresholds}
+\end{table}
 
 \noindent The nominal expectation is already \(1.74\%\) of the quoted
 total, so the first row of the table lies below it and is reached only by
@@ -1258,13 +1421,23 @@ of these deviations is excluded by anything published, and all lie inside
 the range over which \cref{sec:family} shows the absence of intermediate
 events to be uninformative.
 
-What we cannot do is carry this through to the reported significance.
-The quoted \(2.6\sigma\) comes from a two-dimensional unbinned profile
-likelihood ratio over the full WS RoI, and the ER component enters it as
-one term among several in one region of that space. Converting a change
-in \(N^{\mathrm{ER}}_{\mathrm{leak}}\) into a change in the test
-statistic requires the likelihood itself, which is not public, and we do
-not attempt it. The table above is a statement about the background
+What we cannot do is carry this through to the reported significance. The
+\(2.6\sigma\) the Letter quotes is a global significance, obtained by a
+look-elsewhere correction over a model space of \(616\) hypotheses reduced
+to \(293\) distinguishable spectra; the profile likelihood ratio itself
+returns the local significances tabulated model by model in Tables~S7
+and~S8 of the Supplement, whose maximum is \(3.4\sigma\). The ER
+component enters as one term among several in one region of a
+two-dimensional unbinned likelihood, which Eq.~3 of the Supplement writes
+out as a product over the science, prompt-veto and delayed-veto samples
+with their rates tied by tagging efficiencies. What is unpublished is that
+likelihood's content rather than its form: the background densities, the
+fitted parameter values and the coordinates of the other events in the
+samples are none of them available---the event of interest's own
+\(\mathrm{S1c}\) and \(\mathrm{S2c}\) are published, and are what
+\cref{eq:e1} inverts--- so converting a change in
+\(N^{\mathrm{ER}}_{\mathrm{leak}}\) into a change in the test statistic
+is not something we can do, and we do not attempt it. The table above is a statement about the background
 expectation for the comparison region, and about where the electron-recoil
 component stops being a small correction to it.
 
@@ -1345,6 +1518,7 @@ answers agree to four figures on grids of \(4\), \(2\) and
 
 With the measured charge resolution folded in, the requirement is
 
+\begin{table}
 \begin{center}
 \begin{tabular}{lrrrr}
 \toprule
@@ -1356,6 +1530,24 @@ reaches \(0.1\) counts              & 1.39 & \(5.4\times10^{2}\) & \(1.5\times10
 \bottomrule
 \end{tabular}
 \end{center}
+\caption{Number of calibration events in a slice at fixed \(N_q\)
+  needed to separate an alternative response shape from the
+  implemented one, evaluated on the Asimov dataset from
+  Eq.~\eqref{eq:asimov}. Each row is one member of the ladder of
+  Table~\ref{tab:thresholds}, identified by the shape parameter
+  \(\kappa\) at which that member lifts the electron-recoil
+  contribution to the stated level. The columns give the requirement
+  at three standard deviations, at five standard deviations, and at
+  three standard deviations when the divergence is restricted to the
+  central \(99.98\%\) of the truth (the ``bulk only'' column). The
+  requirement scales as \(Z^2\) by construction, so the \(5\sigma\)
+  column is a factor of \((5/3)^2 \simeq 2.8\) larger than the
+  \(3\sigma\) column in each row. All entries have the measured charge
+  resolution folded in; without it they would be lower by a factor of
+  about \(1.07\). The calculation is described in the text, and the
+  code is in the archive~\cite{Archive}.}
+\label{tab:asimov}
+\end{table}
 
 \noindent Three features of that calculation matter more than the
 numbers themselves. The nuisances are cheap: holding the three moments
@@ -1440,10 +1632,15 @@ entirely above the \(\mathrm{S1c}\) range over which the methane-injected
 \(\beta\) calibration that reaches it. The second is the width. The
 published agreement is \(5\%\), and \cref{eq:5b} inverted below gives
 \(+6.2\%\) as the width excess at which the electron-recoil contribution
-reaches a tenth of the quoted background: the two are the same size. A
-width known to \(5\%\) at the energies where tritium populates the band is
-therefore close to, but not inside, the accuracy this inference would
-need. It is not established at the \(\mathrm{S1c}\) of the event.
+reaches a tenth of the quoted background: the two are the same size. The
+comparison is indicative rather than exact, the \(5\%\) being quoted for
+the earlier response model, which the Supplement of the Letter records as
+having failed to reproduce the measured band widths across the calibration
+range and which the two-component fluctuation model replaced. The Letter
+reports that the replacement agrees with those widths but gives no
+corresponding numerical figure. A width known to something like \(5\%\)
+at the energies where tritium populates the band is therefore close to,
+but not inside, the accuracy this inference would need. It is not established at the \(\mathrm{S1c}\) of the event.
 
 A width measurement, separately, addresses only the sensitivity of the
 leakage within a single family, and not the spread between families that
@@ -1467,9 +1664,8 @@ order of how directly they bear on the inference:
     It must reach above \(\mathrm{S1c}=500\)~phd, where the
     methane-injected \(\beta\) data are presently cut off and the
     comparison region begins.
-\item The event-level search data in
-    \(\{\mathrm{S1c},\log_{10}\mathrm{S2c}\}\), in the tabulated form
-    the WS2024 release already provides~\cite{WS2024}, which would make
+\item The event-level search data of this analysis in
+    \(\{\mathrm{S1c},\log_{10}\mathrm{S2c}\}\), tabulated, which would make
     the intermediate-events test of \cref{sec:family} reproducible from
     published information rather than from the single population edge we
     read off Fig.~4 of the Letter.
@@ -1536,35 +1732,17 @@ interprets a small number of candidates against an expectation computed from
 the far tail of a calibrated response faces the same question, and the
 published summary of a response need not determine such a tail.
 
-Two features of the published calibration frame all of this, and
-neither is our construction. The response model is tuned on calibration
-data lying within \(4\sigma\) of the band means, points outside that
-being excluded as probable wall leakage, while the ceiling that carries
-the background expectation sits at \(4.1\sigma\) in the charge at fixed
-\(N_q\) and the event at \(6.7\sigma\) below the modelled ER median at
-fixed \(\mathrm{S1c}\) (two different measures, as \cref{sec:family}
-sets out, but both outside the tuned range). And the methane-injected
-\(\beta\) sources that measure the ER response are cut off above
-\(\mathrm{S1c}=500\)~phd, below the \(540.1\)~phd at which the event
-appears. The published accuracies, \(0.2\%\) on the band median and
-\(5\%\) on its width, are properties of the centre measured where those
-sources populate the band. We are not aware of a published measured
-electron-recoil leakage, at any energy, against which the tail itself
-could be checked. For the two double-vacancy components that fall inside
-the parent window the Letter states a tail-projection systematic and
-excludes it from the inference; for the continuum components that
-dominate the window, no such uncertainty is attached, and it is the size
-of that one this paper supplies.
-
 What is missing is a measurement. The low-side response tail at
 \(N_q\simeq5\times10^{3}\), measured to the \(10^{-5}\) level, would
 constrain the shape and not merely the width;  and the event-level
-search data in \(\{S1c,\log_{10}S2c\}\), released as it was for WS2024,
+search data of this analysis in \(\{S1c,\log_{10}S2c\}\), tabulated,
 would make the test of \cref{sec:family} reproducible from published
-information. The second is a tabulation of data already taken; the first
-extends into the relevant tail a response characterisation of the kind
-another collaboration has already published, and neither needs a new
-measurement campaign.
+information; the earlier WS2024 release does not supply it, its region
+of interest ending at \(\mathrm{S1c}=80\)~phd. The second is a
+tabulation of measurements already made; the first extends into the
+relevant tail a response characterisation of the kind another
+collaboration has already published, and neither needs a new measurement
+campaign.
 
 
 \appendix

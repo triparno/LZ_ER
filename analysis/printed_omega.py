@@ -40,6 +40,7 @@ import numpy as np
 from math import erf, sqrt, exp, log10, pi
 from scipy.stats import skewnorm
 from scipy.integrate import quad
+from scipy.optimize import minimize_scalar
 
 # ---- the same constants leakage.py uses -------------------------------------
 import sys; sys.path.insert(0, '.')
@@ -64,7 +65,11 @@ def omega(Nq, printed=False):
     for A, c, w, sk in S4:
         n = 1.0
         if not printed:
-            mo = c + 2*inv*sk*w/sqrt(1+sk*sk)          # mode of component i
+            # the implementation divides each component by its value at this
+            # point, which is the skew-Gaussian MEAN, mu_i + sigma_i delta_i
+            # sqrt(2/pi), and not its mode; the two differ for the second
+            # component, whose skew is larger.  See the block printed below.
+            mo = c + 2*inv*sk*w/sqrt(1+sk*sk)
             n  = 1/(exp(-.5*(mo-c)**2/w**2)*(1+erf(sk*(mo-c)/(w*s2))))
         t += n*A*exp(-.5*(x-c)**2/w**2)*(1+erf(sk*(x-c)/(w*s2)))
     return t
@@ -99,7 +104,7 @@ si = state(E_EV, False)[3]; sp = state(E_EV, True)[3]
 Pi, Pp = P_window(E_EV, False), P_window(E_EV, True)
 print('  omega                implementation %7.4f    printed %7.4f    ratio %6.3f'
       % (oi, op, op/oi))
-print('  sigma_Ne [e-]        implementation %7.1f    printed %7.1f    ratio %6.3f'
+print('  sigma_Ne [e-]        implementation %7.1f    printed %7.1f    ratio %7.4f'
       % (si, sp, sp/si))
 print('  P(comparison region) implementation %7.3g    printed %7.3g    ratio %6.0f'
       % (Pi, Pp, Pp/Pi))
@@ -107,6 +112,32 @@ print('  (both evaluated at the same Nq; the omega ratio is Nq-independent,')
 print('   the component normalisations being constants.  At Nq = 5243:')
 print('   implementation %.4f, printed %.4f, ratio %.3f)'
       % (omega(5243.,False), omega(5243.,True), omega(5243.,True)/omega(5243.,False)))
+
+# ---- the ratio across the parent window -------------------------------------
+print('\n--- the printed/implemented ratio at the ends of the parent window ---')
+for Nq in (4529., 5435.):
+    print('  Nq = %6.0f   implementation %7.4f   printed %7.4f   ratio %7.4f'
+          % (Nq, omega(Nq), omega(Nq, True), omega(Nq, True)/omega(Nq)))
+
+# ---- the component normalisations the implementation carries -----------------
+# The implementation's divisor is the component's value at its own mean. The
+# mode has no closed form, so it is located numerically here purely to show
+# how far the two lie apart, which is what makes the naming misleading.
+print('\n--- the component-wise normalisations of Eq. 4 ---')
+print('  i   A_i       N_i      mean     mode     normalised peak')
+_N = []
+for i, (A, c, w, sk) in enumerate(S4, 1):
+    mean = c + 2*inv*sk*w/sqrt(1+sk*sk)
+    kern = lambda x: exp(-.5*(x-c)**2/w**2)*(1+erf(sk*(x-c)/(w*s2)))
+    N    = 1/kern(mean)
+    mode = minimize_scalar(lambda x: -kern(x), bracket=(c-4*w, c, c+4*w)).x
+    _N.append(N)
+    print('  %d   %.5f   %.4f   %.4f   %.4f   %.4f'
+          % (i, A, N, mean, mode, N*kern(mode)))
+print('  The second component dominates omega at this Nq: 1/N_2 = %.4f against'
+      % (1/_N[1]))
+print('  a full ratio of %.4f, so it carries almost all of the effect.'
+      % (omega(NQ_EV, True)/omega(NQ_EV)))
 
 # ---- folded through the parent window ---------------------------------------
 Ii = quad(lambda E: P_window(E, False), WLO, WHI, limit=400)[0]

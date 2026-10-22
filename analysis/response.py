@@ -95,6 +95,17 @@ PREF = K*skewnorm.cdf(NE_CEIL, GAM, loc=_lo, scale=_sc)
 QREF = {p: skewnorm.ppf(p, GAM, loc=_lo, scale=_sc) for p in (0.10, 0.50, 0.90)}
 
 if __name__ == "__main__":
+    # the event inverted into quanta, which Sec. 2 of the paper quotes
+    _nph, _ne = S1C_EV/g1, S2C_EV/g2
+    print('--- the event inverted into quanta ---')
+    print('N_ph       = %.0f   = S1c/g1' % _nph)
+    print('N_e        = %.1f  = S2c/g2' % _ne)
+    print('rho_ex     = %.4f  = N_ex/N_i, from the configuration' % RATIO)
+    print('r (event)  = %.4f  = 1 - N_e/N_i, the recombination the event implies'
+          % (1 - _ne/NI))
+    print('r (model)  = %.4f  = the mean the tuned yield model predicts here'
+          % R)
+    print('\n--- the response at that point ---')
     print('N_q        = %.2f' % NQ)
     print('E          = %.4f keVee' % E)
     print('N_i        = %.1f' % NI)
