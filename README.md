@@ -1,4 +1,4 @@
- [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)  [![DOI](https://zenodo.org/badge/1415618232.svg)](https://doi.org/10.5281/zenodo.23318901)  [![arXiv](https://img.shields.io/badge/arXiv-2610.27105-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.27105)
+ [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)  [![DOI](https://zenodo.org/badge/1415618232.svg)](https://doi.org/10.5281/zenodo.23318901)  [![arXiv](https://img.shields.io/badge/arXiv-2610.27105-b31b1b?logo=arxiv)](https://arxiv.org/abs/2610.27105)  [![Static Badge](https://img.shields.io/badge/InspireHEP-3216809-blue)](https://inspirehep.net/literature/3216809)
 
 
 # Reproduction archive
