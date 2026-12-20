@@ -1,5 +1,6 @@
 # ---------------------------------------------------------------- LaTeX build
-# paper/ is compiled in place; keep only the sources and the figure PDFs.
+# The manuscript lives on arXiv, not here. These rules catch stray build
+# artefacts from a local checkout of it left inside the tree.
 *.aux
 *.bbl
 *.blg
@@ -37,9 +38,6 @@
 _minted*/
 *.pythontex
 pythontex-files-*/
-# the compiled article itself -- regenerate it, do not track it.
-# (the three figure PDFs ARE tracked; they are inputs, see below)
-paper/main.pdf
 
 # --------------------------------------------------------------------- Python
 __pycache__/
@@ -83,7 +81,7 @@ scan/joblist*.txt
 nohup.out
 
 # ------------------------------------------------------- figures: what to keep
-# Tracked:   the three PDFs used by the manuscript, in paper/
+# Tracked:   the three PDFs the manuscript uses, in figures/
 # Untracked: PNG previews and digitisation overlays, which regenerate in seconds
 *.png
 !spectra/*_check.png          # except the digitisation overlays, which are

@@ -9,7 +9,8 @@ Knobs: the kappa list in the two plotting loops, cols (colours), the inset limit
 and ax.set_ylim / set_xlim.
 """
 import os
-_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paper")
+_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures")
+os.makedirs(_OUT, exist_ok=True)
 import numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

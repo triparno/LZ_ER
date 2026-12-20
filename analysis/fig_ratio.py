@@ -18,7 +18,8 @@ families.py, which the Sec. 3 table check also uses; NLEAK and the ceiling come
 from response.py. Nothing numeric should be defined in this file.
 """
 import os
-_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paper")
+_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures")
+os.makedirs(_OUT, exist_ok=True)
 import numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt

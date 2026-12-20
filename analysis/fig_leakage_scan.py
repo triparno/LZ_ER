@@ -44,7 +44,8 @@ def P(E, K=K, dsig=1., dal=0.):
     return K*skewnorm.cdf(CEIL, a, loc=Ne-sc*d*2*inv, scale=sc)
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_OUT  = os.path.join(_HERE, "..", "paper")
+_OUT  = os.path.join(_HERE, "..", "figures")
+os.makedirs(_OUT, exist_ok=True)
 SCAN_FILE = os.path.join(_HERE, '..', 'scan', 'scan24_results.txt')
 HAVE = os.path.exists(SCAN_FILE)
 if HAVE:

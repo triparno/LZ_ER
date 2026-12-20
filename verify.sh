@@ -4,6 +4,11 @@
 #   ./verify.sh            the checks that need only Python
 #   ./verify.sh --figures  those, plus regenerate the three figures
 #
+# The manuscript is on arXiv and not in this repository, so the check that
+# reads it is skipped unless a path is given:
+#
+#   MANUSCRIPT=../../lz_er_paper/main.tex ./verify.sh
+#
 # None of this needs NEST: the scan output is committed. Rebuilding the scan
 # itself is nest-drivers/HOWTO.md.
 
@@ -17,10 +22,14 @@ PASS=0; FAILED=""
 # response.py holds the one definition of the response; a tree missing it, or
 # carrying a copy of any script that predates it, will still run and will
 # quietly answer on the wrong convention. Check before running anything.
+# plr_degradation.py is in NEED but deliberately not in IMPORTERS: it works
+# only from published significances and the quoted background, takes nothing
+# from the response model, and so has no reason to import response.py.
 NEED="response.py check_manuscript.py family_table.py figfam.py gap.py
       johnson.py smearing.py leakage.py fit_K.py printed_omega.py wvalue.py
       read_smeared_scan.py discriminate.py double_vacancy.py families.py
-      window_ratio.py fig_ratio.py fig_leakage_scan.py skew_check.py"
+      window_ratio.py fig_ratio.py fig_leakage_scan.py skew_check.py
+      plr_degradation.py"
 IMPORTERS="check_manuscript.py family_table.py figfam.py gap.py johnson.py
            smearing.py discriminate.py leakage.py printed_omega.py fit_K.py
            fig_ratio.py fig_leakage_scan.py double_vacancy.py families.py
@@ -92,12 +101,18 @@ runsh () {                   # runsh <label> <script> [args...] -- bash, not pyt
 }
 
 echo
-echo "the two checks that can fail:"
-run "manuscript vs code"  check_manuscript.py
+echo "the checks that can fail:"
+if [ -n "${MANUSCRIPT:-}" ]; then
+  run "manuscript vs code"  check_manuscript.py "$MANUSCRIPT"
+else
+  printf '  %-26s %s\n' "manuscript vs code" \
+    "skipped (set MANUSCRIPT=path/to/main.tex)"
+fi
 run "quoted values"       leakage.py
 
 echo
 echo "the pieces they rest on:"
+run "PLR degradation"     plr_degradation.py
 run "response reference"  response.py
 run "normalisation K"     fit_K.py
 run "printed vs impl Eq.4" printed_omega.py
