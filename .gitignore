@@ -33,6 +33,7 @@
 *.pre
 *.upa
 *.upb
+*.patch
 # latexmk / arara / tectonic scratch
 .latexmk/
 _minted*/
