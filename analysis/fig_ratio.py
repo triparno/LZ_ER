@@ -10,7 +10,7 @@ deviation and standardised skewness; the remaining shape parameter
 relative to NEST, all evaluated at the event-conditioned energy. It is NOT a
 measure of agreement with the band of Fig. 2 of the Letter, which is built at
 fixed S1c from a flat energy spectrum and mixes parent energies; see
-notes/band-reconstruction.md. The y axis is P(Ne<=409) relative to NEST.
+Sec. S10 of the supplement. The y axis is P(Ne<=409) relative to NEST.
 
 Knobs worth editing: the annotated members in the ANNOT dicts and XLIM/YLIM.
 The scanned grids KAPPAS / NUS / DELTAS and the family construction live in

@@ -13,6 +13,9 @@ import numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from math import erf,sqrt,exp,log10,pi
+import os
+_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures")
+os.makedirs(_OUT, exist_ok=True)
 
 plt.rcParams["font.family"] = "serif"
 
@@ -111,8 +114,8 @@ axes[1].legend(fontsize=9,loc='lower left',framealpha=.95,handlelength=1.8)
 
 
 plt.tight_layout()
-plt.savefig('lz_constant_nq.pdf',bbox_inches='tight')
-plt.savefig('lz_constant_nq.png',dpi=185,bbox_inches='tight')
+plt.savefig(os.path.join(_OUT,'lz_constant_nq.pdf'),bbox_inches='tight')
+plt.savefig(os.path.join(_OUT,'lz_constant_nq.png'),dpi=185,bbox_inches='tight')
 
 print("event  (%.1f, %.0f)   Nq = %.0f"%(EV[0],EV[1],NQ_EV))
 print("nominal(%.1f, %.0f)   same Nq, mean recombination"%NOM)
